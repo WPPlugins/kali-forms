@@ -3,7 +3,7 @@ Contributors: kaliforms, andreic86, wpchill
 Tags: contact form, forms, form builder, payment form, stripe payment
 Tested up to: 6.8
 Requires PHP: 5.6
-Stable tag: 2.4.4
+Stable tag: 2.4.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -171,6 +171,10 @@ The easiest and recommended way to install is to click on 'Plugins' then 'Add Ne
 
 - If you're a Kali Forms Pro user, [please reach out to us](https://kaliforms.com/contact-us/) - if you're using the free version of Kali Forms, feel free to use the [WordPress.org Support Forums here.](https://wordpress.org/support/plugin/kali-forms/)
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Contact Form builder with drag & drop - Kali Forms plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/9e5fb591-bcbc-4814-b57c-523ee0590c58). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
 == Screenshots ==
 1. Form builder
 2. One Click Forms
@@ -181,6 +185,9 @@ The easiest and recommended way to install is to click on 'Plugins' then 'Add Ne
 7. Options presets
 
 == Changelog ==
+2.4.5
+- Form validation bug fixes
+
 2.4.4
 - Made a fix to initiate the form only once
 
