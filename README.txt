@@ -1,9 +1,9 @@
 === Contact Form builder with drag & drop for WordPress - Kali Forms  ===
 Contributors: kaliforms, andreic86, wpchill
 Tags: contact form, forms, form builder, payment form, stripe payment
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 5.6
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -185,6 +185,9 @@ Please report security bugs found in the source code of the Contact Form builder
 7. Options presets
 
 == Changelog ==
+2.4.6
+- Added better handling for file upload fields in the form entries view and placeholders
+
 2.4.5
 - Form validation bug fixes
 

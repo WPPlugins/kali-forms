@@ -583,6 +583,7 @@ class Form_Processor
 				$ids        = [];
 				$urls       = [];
 				$imagePaths = [];
+				$anchors    = [];
 				$ids        = explode(',', $v);
 				foreach ($ids as $uId) {
 					$img = wp_get_attachment_url($uId);
@@ -590,11 +591,12 @@ class Form_Processor
 					if (!$spoofKey || $this->spoofer[$uId] !== $spoofKey) {
 						continue;
 					}
-
-					$title[]      = get_the_title($uId);
+					$current_title = get_the_title($uId);
+					$title[]      = $current_title;
 					$images[]     = '<img style="width:100%" src="' . esc_url($img) . '" />';
 					$imagePaths[] = wp_get_original_image_path($uId);
 					$urls[]       = esc_url($img);
+					$anchors[]    = '<a href="' . esc_url($img) . '" target="_blank">' . $current_title . '</a>';
 				}
 
 				$this->placeholdered_data['{' . $k . ':title}']     = implode(',', $title);
@@ -602,7 +604,7 @@ class Form_Processor
 				$this->placeholdered_data['{' . $k . ':imagePath}'] = implode("\n", $imagePaths);
 				$this->placeholdered_data['{' . $k . ':id}']        = sanitize_text_field($uId);
 				$this->placeholdered_data['{' . $k . ':url}']       = implode(',', $urls);
-
+				$this->placeholdered_data['{' . $k . ':anchor}']    = implode("\n", $anchors);
 				break;
 			case 'imageRadio':
 				$img = wp_get_attachment_url($v);
@@ -611,13 +613,15 @@ class Form_Processor
 				foreach ($this->advanced_field_map[$k]->choices as $choice) {
 					$choice_labels[$choice->image->id] = ['label' => $choice->label, 'caption' => $choice->caption];
 				}
+				$title = get_the_title($v);
 
-				$this->placeholdered_data['{' . $k . ':title}']   = get_the_title($v);
+				$this->placeholdered_data['{' . $k . ':title}']   = $title;
 				$this->placeholdered_data['{' . $k . ':image}']   = '<img style="width:100%" src="' . esc_url($img) . '" />';
 				$this->placeholdered_data['{' . $k . ':id}']      = sanitize_text_field($v);
 				$this->placeholdered_data['{' . $k . ':url}']     = esc_url($img);
 				$this->placeholdered_data['{' . $k . ':label}']   = sanitize_text_field($choice_labels[$v]['label']);
 				$this->placeholdered_data['{' . $k . ':caption}'] = sanitize_text_field($choice_labels[$v]['caption']);
+				$this->placeholdered_data['{' . $k . ':anchor}']    = '<a href="' . esc_url($img) . '" target="_blank">' . $title . '</a>';
 
 				break;
 			case 'digitalSignature':

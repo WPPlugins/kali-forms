@@ -103,8 +103,10 @@ const PlaceholderDialog = observer((props) => {
 			}
 
 			if (e.id === 'imageRadio' || e.id === 'fileUpload') {
+				fieldComponentsSimplified.push('{' + e.properties.name + ':title}');
 				fieldComponentsSimplified.push('{' + e.properties.name + ':image}');
 				fieldComponentsSimplified.push('{' + e.properties.name + ':url}');
+				fieldComponentsSimplified.push('{' + e.properties.name + ':anchor}');
 				fieldComponentsSimplified.push('{' + e.properties.name + ':id}');
 			}
 		})
