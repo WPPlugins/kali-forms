@@ -57,7 +57,7 @@ const DataFormatter = (data) => {
 			})
 		}
 		columns.push({
-			title: __('Actions', 'kaliforms'),
+			title: __('Actions', 'kali-forms'),
 			key: 'actions',
 			dataIndex: 'actions',
 			fixed: 'right',
@@ -94,11 +94,11 @@ const DataFormatter = (data) => {
 					} else {
 						const listItems = (combined.length ? combined : urls).map((el, idx) => {
 							const url = typeof el === 'string' ? el : el.url;
-							const title = typeof el === 'string' ? __('Download file', 'kaliforms') : el.title;
+							const title = typeof el === 'string' ? __('Download file', 'kali-forms') : el.title;
 
 							return url !== ''
 								? <li key={'uploaded-' + (el.id || idx)}><Button onClick={() => openUrl(url)}>{title}</Button></li>
-								: <li key={'uploaded-' + idx}>{__('No file uploaded', 'kaliforms')}</li>
+								: <li key={'uploaded-' + idx}>{__('No file uploaded', 'kali-forms')}</li>
 						});
 
 						saneValue = (

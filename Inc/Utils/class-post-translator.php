@@ -13,7 +13,7 @@ class Post_Translator
 	/**
 	 * Plugin slug
 	 */
-	public $slug = 'kaliforms';
+	public $slug = 'kali-forms';
 	/**
 	 * Post
 	 *
