@@ -112,6 +112,10 @@ const EmailEditor = observer((props) => {
 		store._EMAILS_.setEmailProp(currentIndex, "emailBody", val);
 	};
 
+	const setEmailBodyToString = (val) => {
+		debouncedSaveToStore(val, currentIndex);
+	};
+
 	const saveRawEmailString = (val) => {
 		store._EMAILS_.setEmailProp(currentIndex, "saveAsHtml", true);
 		store._EMAILS_.setEmailProp(currentIndex, "emailBody", val);
